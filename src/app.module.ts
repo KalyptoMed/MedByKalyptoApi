@@ -20,6 +20,9 @@ import {
   ValidationExceptionFilter,
 } from './filters';
 
+import { AuthModule } from './modules/auth/auth.module';
+import { UsersModule } from './modules/users/users.module';
+
 dotenv.config();
 @Module({
   imports: [
@@ -78,6 +81,8 @@ dotenv.config();
       inject: [ConfigService],
     }),
     // Application Modules Go Here
+    AuthModule,
+    UsersModule,
   ],
   controllers: [AppController],
   providers: [
