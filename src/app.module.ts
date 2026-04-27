@@ -1,16 +1,12 @@
-/* eslint-disable @typescript-eslint/require-await */
 import { Module, ValidationError, ValidationPipe } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
-import { MailerModule } from '@nestjs-modules/mailer';
-import { HandlebarsAdapter } from '@nestjs-modules/mailer/dist/adapters/handlebars.adapter';
+import { APP_FILTER, APP_GUARD, APP_PIPE } from '@nestjs/core';
 import * as path from 'path';
-import { join } from 'path';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { developmentConfig, productionConfig } from './config';
 import * as dotenv from 'dotenv';
-import { APP_FILTER, APP_PIPE } from '@nestjs/core';
+
+import { developmentConfig, productionConfig } from './config';
+
 import {
   AllExceptionsFilter,
   BadRequestExceptionFilter,
@@ -18,66 +14,53 @@ import {
   NotFoundExceptionFilter,
   UnauthorizedExceptionFilter,
   ValidationExceptionFilter,
-} from './filters';
+} from './common/filters';
+
+import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
+import { RolesGuard } from './common/guards/roles.guard';
+
+import { CloudinaryModule } from './infrastructure/cloudinary/cloudinary.module';
+import { AppMailerModule } from './infrastructure/mailer/mailer.module';
+
+import { AuthModule } from './modules/auth/auth.module';
+import { UsersModule } from './modules/users/users.module';
+import { VendorsModule } from './modules/vendors/vendors.module';
+import { ProductsModule } from './modules/products/products.module';
+import { OrdersModule } from './modules/orders/orders.module';
+import { PaymentsModule } from './modules/payments/payments.module';
+import { NotificationsModule } from './modules/notifications/notifications.module';
+
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
 
 dotenv.config();
+
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: path.resolve(__dirname, './../../.env'),
-      load: process.env.NODE_ENV === 'development' ? [developmentConfig] : [productionConfig],
+      load: process.env.NODE_ENV === 'production' ? [productionConfig] : [developmentConfig],
     }),
     MongooseModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: async (configService: ConfigService) => {
-        const uri = configService.get<string>(
-          process.env.NODE_ENV === 'production' ? 'production.mongodbConnectionUrl' : 'development.mongodbConnectionUrl',
-        );
-        if (!uri) {
-          throw new Error('MongoDB connection URI is undefined');
-        }
+        const env = process.env.NODE_ENV === 'production' ? 'production' : 'development';
+        const uri = configService.get<string>(`${env}.mongodbConnectionUrl`);
+        if (!uri) throw new Error('MongoDB connection URI is undefined');
         return { uri };
       },
       inject: [ConfigService],
     }),
-    MailerModule.forRootAsync({
-      imports: [ConfigModule],
-      useFactory: async (configService: ConfigService) => {
-        let dev_env = process.env.NODE_ENV as 'development' | 'production';
-
-        if (dev_env !== 'development' && dev_env !== 'production') {
-          dev_env = 'development';
-        }
-
-        return {
-          transport: {
-            host: configService.get<string>(`${dev_env}.mail.MAIL_HOST`),
-            port: configService.get<number>(`${dev_env}.mail.MAIL_PORT`),
-            secure: false,
-            auth: {
-              user: configService.get<string>(`${dev_env}.mail.MAIL_USER`),
-              pass: configService.get<string>(`${dev_env}.mail.MAIL_PASS`),
-            },
-            tls: {
-              rejectUnauthorized: false,
-            },
-          },
-          defaults: {
-            from: '"Kalypto: No Reply" <kalypto@kalypto.com>',
-          },
-          template: {
-            dir: join(__dirname, './../src/templates'),
-            adapter: new HandlebarsAdapter(),
-            options: {
-              strict: true,
-            },
-          },
-        };
-      },
-      inject: [ConfigService],
-    }),
-    // Application Modules Go Here
+    CloudinaryModule,
+    AppMailerModule,
+    AuthModule,
+    UsersModule,
+    VendorsModule,
+    ProductsModule,
+    OrdersModule,
+    PaymentsModule,
+    NotificationsModule,
   ],
   controllers: [AppController],
   providers: [
@@ -88,14 +71,15 @@ dotenv.config();
     { provide: APP_FILTER, useClass: UnauthorizedExceptionFilter },
     { provide: APP_FILTER, useClass: ForbiddenExceptionFilter },
     { provide: APP_FILTER, useClass: NotFoundExceptionFilter },
+    { provide: APP_GUARD, useClass: JwtAuthGuard },
+    { provide: APP_GUARD, useClass: RolesGuard },
     {
       provide: APP_PIPE,
-      useFactory: () =>
-        new ValidationPipe({
-          exceptionFactory: (errors: ValidationError[]) => {
-            return errors[0];
-          },
-        }),
+      useFactory: () => new ValidationPipe({
+        transform: true,
+        whitelist: true,
+        exceptionFactory: (errors: ValidationError[]) => errors[0],
+      }),
     },
   ],
 })
