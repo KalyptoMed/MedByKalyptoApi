@@ -1,5 +1,9 @@
-import { Body, Controller, Get, Param, Patch, Post, Query } from '@nestjs/common';
-import { ApiBearerAuth, ApiTags, ApiOperation } from '@nestjs/swagger';
+import {
+  Body, Controller, Get, Param, Patch, Post, Query,
+  UploadedFile, UseInterceptors,
+} from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { ApiBearerAuth, ApiTags, ApiOperation, ApiConsumes } from '@nestjs/swagger';
 import { OrdersService } from './orders.service';
 import { CreateOrderDto, UpdateOrderStatusDto } from './dto/create-order.dto';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
@@ -55,5 +59,23 @@ export class OrdersController {
   @ApiOperation({ summary: 'Update order status' })
   updateStatus(@Param('id') id: string, @Body() dto: UpdateOrderStatusDto) {
     return this.ordersService.updateStatus(id, dto);
+  }
+
+  @Patch(':id/evidence')
+  @ApiOperation({ summary: 'Upload bank transfer payment evidence' })
+  @ApiConsumes('multipart/form-data')
+  @UseInterceptors(FileInterceptor('evidence'))
+  uploadEvidence(
+    @Param('id') id: string,
+    @UploadedFile() file: Express.Multer.File,
+  ) {
+    return this.ordersService.uploadEvidence(id, file);
+  }
+
+  @Patch(':id/confirm-payment')
+  @Roles('vendor', 'admin')
+  @ApiOperation({ summary: 'Confirm bank transfer payment (vendor/admin)' })
+  confirmPayment(@Param('id') id: string) {
+    return this.ordersService.confirmPayment(id);
   }
 }

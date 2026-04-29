@@ -15,7 +15,7 @@ import { UsersModule } from '../users/users.module';
       imports: [ConfigModule],
       useFactory: (configService: ConfigService) => ({
         secret: configService.get<string>('development.jwt.privateKey') || 'secret',
-        signOptions: { expiresIn: configService.get<string>('development.jwt.expiresIn') || '7d' },
+        signOptions: { expiresIn: configService.get<string>('development.jwt.expiresIn') || '12h' },
       }),
       inject: [ConfigService],
     }),

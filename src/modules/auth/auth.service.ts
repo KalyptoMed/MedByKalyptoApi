@@ -40,6 +40,11 @@ export class AuthService {
     return this.jwtService.sign({ sub: user._id, email: user.email, role: user.role });
   }
 
+  async getMe(userId: string) {
+    const user = await this.usersService.findById(userId);
+    return this.sanitize(user);
+  }
+
   private sanitize(user: any) {
     const { password, ...rest } = user.toObject ? user.toObject() : user;
     return rest;

@@ -14,8 +14,10 @@ export class Order {
   }]) items: any[];
   @Prop({ required: true }) totalAmount: number;
   @Prop({ enum: ['pending', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled', 'refunded'], default: 'pending' }) status: string;
-  @Prop({ enum: ['pending', 'paid', 'failed', 'refunded'], default: 'pending' }) paymentStatus: string;
+  @Prop({ enum: ['pending', 'awaiting_confirmation', 'paid', 'failed', 'refunded'], default: 'pending' }) paymentStatus: string;
+  @Prop({ enum: ['paystack', 'bank_transfer'], default: 'paystack' }) paymentMethod: string;
   @Prop() paymentReference: string;
+  @Prop() paymentEvidence: string;
   @Prop({ type: Object }) shippingAddress: { street: string; city: string; state: string; country: string; postalCode: string };
   @Prop() deliveryNotes: string;
   @Prop() trackingNumber: string;
