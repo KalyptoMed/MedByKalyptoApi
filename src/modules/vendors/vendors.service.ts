@@ -14,7 +14,9 @@ export class VendorsService {
 
   async create(userId: string, data: Partial<any>) {
     const exists = await this.vendorsRepository.findOne({ userId });
-    if (exists) throw BadRequestException.RESOURCE_ALREADY_EXISTS('Vendor profile already exists.');
+    if (exists) {
+      throw BadRequestException.RESOURCE_ALREADY_EXISTS('Vendor profile already exists.');
+    }
     return this.vendorsRepository.create({ ...data, userId: new Types.ObjectId(userId) });
   }
 
@@ -24,7 +26,9 @@ export class VendorsService {
 
   async findById(id: string) {
     const vendor = await this.vendorsRepository.findById(id);
-    if (!vendor) throw BadRequestException.RESOURCE_NOT_FOUND('Vendor not found.');
+    if (!vendor) {
+      throw BadRequestException.RESOURCE_NOT_FOUND('Vendor not found.');
+    }
     return vendor;
   }
 
@@ -60,6 +64,10 @@ export class VendorsService {
 
   async getDashboardStats(userId: string) {
     const vendor = await this.findByUserId(userId);
-    return { totalSales: (vendor as any).totalSales, totalRevenue: (vendor as any).totalRevenue, totalProducts: (vendor as any).totalProducts };
+    return {
+      totalSales: (vendor as any).totalSales,
+      totalRevenue: (vendor as any).totalRevenue,
+      totalProducts: (vendor as any).totalProducts,
+    };
   }
 }

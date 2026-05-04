@@ -29,7 +29,6 @@ export class BadRequestExceptionFilter implements ExceptionFilter {
     const ctx = host.switchToHttp();
 
     const httpStatus = exception.getStatus();
-    const request = ctx.getRequest();
 
     const responseBody = exception.generateHttpResponseBody();
 

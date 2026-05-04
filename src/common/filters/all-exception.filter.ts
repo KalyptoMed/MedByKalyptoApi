@@ -12,6 +12,10 @@ export class AllExceptionsFilter implements ExceptionFilter {
     const { httpAdapter } = this.httpAdapterHost;
     const ctx = host.switchToHttp();
     const httpStatus = exception instanceof HttpException ? exception.getStatus() : HttpStatus.INTERNAL_SERVER_ERROR;
-    httpAdapter.reply(ctx.getResponse(), { error: exception.code, message: exception.message, description: exception.description }, httpStatus);
+    httpAdapter.reply(
+      ctx.getResponse(),
+      { error: exception.code, message: exception.message, description: exception.description },
+      httpStatus,
+    );
   }
 }

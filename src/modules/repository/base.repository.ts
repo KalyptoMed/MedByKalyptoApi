@@ -1,5 +1,4 @@
-import { QueryOptions, UpdateWriteOpResult } from 'mongoose';
-import { Model, FilterQuery, UpdateQuery } from 'mongoose';
+import { Model } from 'mongoose';
 
 export class BaseRepository<T> {
   constructor(private readonly model: Model<T>) {}

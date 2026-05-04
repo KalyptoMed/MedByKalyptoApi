@@ -9,6 +9,10 @@ export class NotFoundExceptionFilter implements ExceptionFilter {
     const { httpAdapter } = this.httpAdapterHost;
     const ctx = host.switchToHttp();
     const httpStatus = exception instanceof HttpException ? exception.getStatus() : HttpStatus.NOT_FOUND;
-    httpAdapter.reply(ctx.getResponse(), { error: exception.code, message: exception.message, description: exception.description }, httpStatus);
+    httpAdapter.reply(
+      ctx.getResponse(),
+      { error: exception.code, message: exception.message, description: exception.description },
+      httpStatus,
+    );
   }
 }

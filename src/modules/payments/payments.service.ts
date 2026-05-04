@@ -22,10 +22,9 @@ export class PaymentsService {
 
   async verifyPayment(reference: string) {
     const secret = this.configService.get<string>('development.paystack.secretKey');
-    const response = await axios.get(
-      `https://api.paystack.co/transaction/verify/${reference}`,
-      { headers: { Authorization: `Bearer ${secret}` } },
-    );
+    const response = await axios.get(`https://api.paystack.co/transaction/verify/${reference}`, {
+      headers: { Authorization: `Bearer ${secret}` },
+    });
     const { status, metadata } = response.data.data;
     if (status === 'success' && metadata?.orderId) {
       await this.ordersService.updateStatus(metadata.orderId, { status: 'confirmed' });

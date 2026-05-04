@@ -1,4 +1,4 @@
-import { ApiHideProperty, ApiProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 import { HttpException, HttpStatus } from '@nestjs/common';
 import { ExceptionConstants } from './exceptions.constants';
 import { IException, IHttpInternalServerErrorExceptionResponse } from './exceptions.interface';
@@ -67,7 +67,7 @@ export class InternalServerErrorException extends HttpException {
    * @param error Error object causing the exception
    * @returns A new instance of InternalServerErrorException
    */
-  static INTERNAL_SERVER_ERROR = (error: any) => {
+  static INTERNAL_SERVER_ERROR = (_error: any) => {
     return new InternalServerErrorException({
       message: 'We are sorry, something went wrong on our end. Please try again later or contact our support team for assistance.',
       code: ExceptionConstants.InternalServerErrorCodes.INTERNAL_SERVER_ERROR,
@@ -80,7 +80,7 @@ export class InternalServerErrorException extends HttpException {
    * @param error Error object causing the exception
    * @returns A new instance of InternalServerErrorException
    */
-  static UNEXPECTED_ERROR = (error: any) => {
+  static UNEXPECTED_ERROR = (_error: any) => {
     return new InternalServerErrorException({
       message: 'An unexpected error occurred while processing the request.',
       code: ExceptionConstants.InternalServerErrorCodes.UNEXPECTED_ERROR,

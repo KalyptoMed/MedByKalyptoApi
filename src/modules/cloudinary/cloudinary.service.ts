@@ -10,7 +10,7 @@ export class UploadService {
       this.cloudinaryService.uploader
         .upload_stream({ folder, public_id: filePath }, (error, result: UploadApiResponse) => {
           if (error) {
-            return reject(error);
+            return reject(new Error(error.message ?? 'Upload failed'));
           }
           return resolve(result);
         })

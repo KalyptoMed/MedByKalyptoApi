@@ -9,17 +9,20 @@ const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'Admin@12345';
 const ADMIN_FIRST = process.env.ADMIN_FIRST_NAME || 'Super';
 const ADMIN_LAST = process.env.ADMIN_LAST_NAME || 'Admin';
 
-const UserSchema = new mongoose.Schema({
-  firstName: String,
-  lastName: String,
-  email: { type: String, lowercase: true },
-  password: String,
-  role: { type: String, enum: ['user', 'vendor', 'admin'], default: 'user' },
-  isVerified: { type: Boolean, default: false },
-  isActive: { type: Boolean, default: true },
-  phone: String,
-  avatar: String,
-}, { timestamps: true, collection: 'users' });
+const UserSchema = new mongoose.Schema(
+  {
+    firstName: String,
+    lastName: String,
+    email: { type: String, lowercase: true },
+    password: String,
+    role: { type: String, enum: ['user', 'vendor', 'admin'], default: 'user' },
+    isVerified: { type: Boolean, default: false },
+    isActive: { type: Boolean, default: true },
+    phone: String,
+    avatar: String,
+  },
+  { timestamps: true, collection: 'users' },
+);
 
 async function seed() {
   const uri = process.env.DEV_MONGODB_CONNECTION_URL;
@@ -59,4 +62,7 @@ async function seed() {
   await mongoose.disconnect();
 }
 
-seed().catch((err) => { console.error(err); process.exit(1); });
+seed().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

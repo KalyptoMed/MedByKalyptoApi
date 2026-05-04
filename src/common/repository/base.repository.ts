@@ -25,10 +25,7 @@ export class BaseRepository<T> {
     limit = 20,
   ): Promise<{ items: T[]; total: number; page: number; totalPages: number }> {
     const skip = (page - 1) * limit;
-    const [items, total] = await Promise.all([
-      this.model.find(filter).skip(skip).limit(limit).exec(),
-      this.model.countDocuments(filter),
-    ]);
+    const [items, total] = await Promise.all([this.model.find(filter).skip(skip).limit(limit).exec(), this.model.countDocuments(filter)]);
     return { items, total, page, totalPages: Math.ceil(total / limit) };
   }
 

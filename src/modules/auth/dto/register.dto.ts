@@ -14,11 +14,13 @@ export enum PublicRole {
 
 export class RegisterDto {
   @ApiProperty({ example: 'John' })
-  @IsString() @IsNotEmpty()
+  @IsString()
+  @IsNotEmpty()
   firstName: string;
 
   @ApiProperty({ example: 'Doe' })
-  @IsString() @IsNotEmpty()
+  @IsString()
+  @IsNotEmpty()
   lastName: string;
 
   @ApiProperty({ example: 'john@example.com' })
@@ -26,11 +28,13 @@ export class RegisterDto {
   email: string;
 
   @ApiProperty({ example: 'Password123!' })
-  @IsString() @MinLength(8)
+  @IsString()
+  @MinLength(8)
   password: string;
 
   @ApiPropertyOptional({ example: '+2348012345678' })
-  @IsOptional() @IsString()
+  @IsOptional()
+  @IsString()
   phone?: string;
 
   @ApiProperty({ enum: PublicRole, default: PublicRole.USER })

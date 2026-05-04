@@ -5,7 +5,7 @@ import { memoryStorage } from 'multer';
 import { OrdersService } from './orders.service';
 import { OrdersController } from './orders.controller';
 import { OrdersRepository } from './orders.repository';
-import { Order, OrderSchema } from './schemas/order.schema';
+import { OrderSchema } from './schemas/order.schema';
 import { DatabaseModelNames } from '../../common/enums/db.enum';
 import { CloudinaryModule } from '../cloudinary/cloudinary.module';
 

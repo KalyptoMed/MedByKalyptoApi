@@ -12,9 +12,7 @@ export class MongoExceptionFilter implements ExceptionFilter {
 
     if (exception.code === 11000) {
       status = HttpStatus.CONFLICT;
-      message = (exception as any).errmsg?.includes('emailAddress')
-        ? 'Email address has already been used'
-        : 'Duplicate key error';
+      message = (exception as any).errmsg?.includes('emailAddress') ? 'Email address has already been used' : 'Duplicate key error';
     }
 
     response.status(status).json({ statusCode: status, message });

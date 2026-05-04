@@ -31,8 +31,16 @@ export class InternalServerErrorException extends HttpException {
   });
 
   static INTERNAL_SERVER_ERROR = (_error: any) =>
-    new InternalServerErrorException({ message: 'Something went wrong on our end. Please try again later.', code: ExceptionConstants.InternalServerErrorCodes.INTERNAL_SERVER_ERROR, success: false });
+    new InternalServerErrorException({
+      message: 'Something went wrong on our end. Please try again later.',
+      code: ExceptionConstants.InternalServerErrorCodes.INTERNAL_SERVER_ERROR,
+      success: false,
+    });
 
   static UNEXPECTED_ERROR = (_error: any) =>
-    new InternalServerErrorException({ message: 'An unexpected error occurred while processing the request.', code: ExceptionConstants.InternalServerErrorCodes.UNEXPECTED_ERROR, success: false });
+    new InternalServerErrorException({
+      message: 'An unexpected error occurred while processing the request.',
+      code: ExceptionConstants.InternalServerErrorCodes.UNEXPECTED_ERROR,
+      success: false,
+    });
 }

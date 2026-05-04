@@ -16,7 +16,9 @@ export class AuthService {
 
   async register(dto: RegisterDto) {
     const exists = await this.usersService.findByEmail(dto.email);
-    if (exists) throw BadRequestException.RESOURCE_ALREADY_EXISTS('Email already in use.');
+    if (exists) {
+      throw BadRequestException.RESOURCE_ALREADY_EXISTS('Email already in use.');
+    }
 
     const hashed = await bcrypt.hash(dto.password, 10);
     const user = await this.usersService.create({ ...dto, password: hashed });
@@ -27,10 +29,14 @@ export class AuthService {
 
   async login(dto: LoginDto) {
     const user = await this.usersService.findByEmail(dto.email);
-    if (!user) throw UnauthorizedException.UNAUTHORIZED_ACCESS('Invalid credentials.');
+    if (!user) {
+      throw UnauthorizedException.UNAUTHORIZED_ACCESS('Invalid credentials.');
+    }
 
     const valid = await bcrypt.compare(dto.password, (user as any).password);
-    if (!valid) throw UnauthorizedException.UNAUTHORIZED_ACCESS('Invalid credentials.');
+    if (!valid) {
+      throw UnauthorizedException.UNAUTHORIZED_ACCESS('Invalid credentials.');
+    }
 
     const token = this.signToken(user);
     return { user: this.sanitize(user), token };
@@ -46,7 +52,7 @@ export class AuthService {
   }
 
   private sanitize(user: any) {
-    const { password, ...rest } = user.toObject ? user.toObject() : user;
+    const { password: _password, ...rest } = user.toObject ? user.toObject() : user;
     return rest;
   }
 }

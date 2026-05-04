@@ -9,9 +9,13 @@ import { Roles } from '../../common/decorators/roles.decorator';
 
 class AddAddressDto {
   @ApiPropertyOptional() @IsOptional() @IsString() label?: string;
+
   @IsString() street: string;
+
   @IsString() city: string;
+
   @IsString() state: string;
+
   @ApiPropertyOptional() @IsOptional() @IsBoolean() isDefault?: boolean;
 }
 

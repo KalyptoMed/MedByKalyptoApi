@@ -23,7 +23,6 @@ export class UnauthorizedExceptionFilter implements ExceptionFilter {
 
     const ctx = host.switchToHttp();
     const httpStatus = exception.getStatus();
-    const request = ctx.getRequest();
     const responseBody = exception.generateHttpResponseBody();
     httpAdapter.reply(ctx.getResponse(), responseBody, httpStatus);
   }

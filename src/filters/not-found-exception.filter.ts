@@ -29,8 +29,6 @@ export class NotFoundExceptionFilter implements ExceptionFilter {
 
     const httpStatus = exception instanceof HttpException ? exception.getStatus() : HttpStatus.INTERNAL_SERVER_ERROR;
 
-    const request = ctx.getRequest();
-
     const responseBody = {
       error: exception.code,
       message: exception.message,

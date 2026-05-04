@@ -19,7 +19,9 @@ export class UsersService {
 
   async findById(id: string) {
     const user = await this.usersRepository.findById(id);
-    if (!user) throw BadRequestException.RESOURCE_NOT_FOUND('User not found.');
+    if (!user) {
+      throw BadRequestException.RESOURCE_NOT_FOUND('User not found.');
+    }
     return user;
   }
 
@@ -29,9 +31,13 @@ export class UsersService {
 
   async changePassword(id: string, dto: ChangePasswordDto) {
     const user = await this.usersRepository.findById(id);
-    if (!user) throw BadRequestException.RESOURCE_NOT_FOUND('User not found.');
+    if (!user) {
+      throw BadRequestException.RESOURCE_NOT_FOUND('User not found.');
+    }
     const valid = await bcrypt.compare(dto.currentPassword, user.password);
-    if (!valid) throw BadRequestException.UNAUTHORIZED_ACCESS('Current password is incorrect.');
+    if (!valid) {
+      throw BadRequestException.UNAUTHORIZED_ACCESS('Current password is incorrect.');
+    }
     const hashed = await bcrypt.hash(dto.newPassword, 10);
     return this.usersRepository.updateById(id, { password: hashed });
   }

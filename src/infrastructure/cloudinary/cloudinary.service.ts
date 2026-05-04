@@ -9,7 +9,9 @@ export class UploadService {
     return new Promise((resolve, reject) => {
       this.cloudinaryService.uploader
         .upload_stream({ folder, public_id: filePath }, (error, result: UploadApiResponse) => {
-          if (error) return reject(error);
+          if (error) {
+            return reject(new Error(error.message ?? 'Upload failed'));
+          }
           return resolve(result);
         })
         .end(file.buffer);

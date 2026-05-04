@@ -27,7 +27,9 @@ export class OrdersService {
 
   async findById(id: string) {
     const order = await this.ordersRepository.findById(id);
-    if (!order) throw BadRequestException.RESOURCE_NOT_FOUND('Order not found.');
+    if (!order) {
+      throw BadRequestException.RESOURCE_NOT_FOUND('Order not found.');
+    }
     return order;
   }
 
@@ -48,10 +50,7 @@ export class OrdersService {
   }
 
   async getVendorTransactions(vendorId: string, page: number, limit: number) {
-    return this.ordersRepository.findWithPagination(
-      { 'items.vendorId': vendorId, paymentStatus: 'paid' },
-      page, limit,
-    );
+    return this.ordersRepository.findWithPagination({ 'items.vendorId': vendorId, paymentStatus: 'paid' }, page, limit);
   }
 
   async uploadEvidence(orderId: string, file: Express.Multer.File) {
@@ -64,7 +63,9 @@ export class OrdersService {
 
   async confirmPayment(orderId: string) {
     const order = await this.ordersRepository.findById(orderId);
-    if (!order) throw BadRequestException.RESOURCE_NOT_FOUND('Order not found.');
+    if (!order) {
+      throw BadRequestException.RESOURCE_NOT_FOUND('Order not found.');
+    }
     return this.ordersRepository.updateById(orderId, {
       paymentStatus: 'paid',
       status: 'confirmed',

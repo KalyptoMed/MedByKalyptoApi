@@ -2,7 +2,7 @@
  * A custom exception that represents a BadRequest error.
  */
 
-import { ApiHideProperty, ApiProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 import { HttpException, HttpStatus } from '@nestjs/common';
 
 import { ExceptionConstants } from './exceptions.constants';
@@ -56,7 +56,7 @@ export class BadRequestException extends HttpException {
    * Set the Trace ID of the BadRequestException instance.
    * @param traceId A string representing the Trace ID.
    */
-  setTraceId = (traceId: string) => {};
+  setTraceId = (_traceId: string) => {};
 
   /**
    * Generate an HTTP response body representing the BadRequestException instance.
@@ -82,6 +82,7 @@ export class BadRequestException extends HttpException {
       success: false,
     });
   };
+
   // FIX: Modified UNAUTHORIZED_ACCESS to accept an optional message
   static UNAUTHORIZED_ACCESS = (msg?: string) => {
     return new BadRequestException({

@@ -2,7 +2,7 @@
  * A custom exception that represents a Forbidden error.
  */
 
-import { ApiHideProperty, ApiProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 import { HttpException, HttpStatus } from '@nestjs/common';
 
 import { ExceptionConstants } from './exceptions.constants';

@@ -27,8 +27,16 @@ export class ForbiddenException extends HttpException {
   });
 
   static FORBIDDEN = (msg?: string) =>
-    new ForbiddenException({ message: msg || 'Access to this resource is forbidden.', code: ExceptionConstants.ForbiddenCodes.FORBIDDEN, success: false });
+    new ForbiddenException({
+      message: msg || 'Access to this resource is forbidden.',
+      code: ExceptionConstants.ForbiddenCodes.FORBIDDEN,
+      success: false,
+    });
 
   static MISSING_PERMISSIONS = (msg?: string) =>
-    new ForbiddenException({ message: msg || 'You do not have permission to perform this action.', code: ExceptionConstants.ForbiddenCodes.MISSING_PERMISSIONS, success: false });
+    new ForbiddenException({
+      message: msg || 'You do not have permission to perform this action.',
+      code: ExceptionConstants.ForbiddenCodes.MISSING_PERMISSIONS,
+      success: false,
+    });
 }

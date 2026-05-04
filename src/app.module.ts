@@ -47,7 +47,9 @@ dotenv.config();
       useFactory: async (configService: ConfigService) => {
         const env = process.env.NODE_ENV === 'production' ? 'production' : 'development';
         const uri = configService.get<string>(`${env}.mongodbConnectionUrl`);
-        if (!uri) throw new Error('MongoDB connection URI is undefined');
+        if (!uri) {
+          throw new Error('MongoDB connection URI is undefined');
+        }
         return { uri };
       },
       inject: [ConfigService],
@@ -75,11 +77,12 @@ dotenv.config();
     { provide: APP_GUARD, useClass: RolesGuard },
     {
       provide: APP_PIPE,
-      useFactory: () => new ValidationPipe({
-        transform: true,
-        whitelist: true,
-        exceptionFactory: (errors: ValidationError[]) => errors[0],
-      }),
+      useFactory: () =>
+        new ValidationPipe({
+          transform: true,
+          whitelist: true,
+          exceptionFactory: (errors: ValidationError[]) => errors[0],
+        }),
     },
   ],
 })

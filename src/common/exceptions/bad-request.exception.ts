@@ -30,22 +30,46 @@ export class BadRequestException extends HttpException {
   });
 
   static HTTP_REQUEST_TIMEOUT = () =>
-    new BadRequestException({ message: 'HTTP Request Timeout', code: ExceptionConstants.BadRequestCodes.HTTP_REQUEST_TIMEOUT, success: false });
+    new BadRequestException({
+      message: 'HTTP Request Timeout',
+      code: ExceptionConstants.BadRequestCodes.HTTP_REQUEST_TIMEOUT,
+      success: false,
+    });
 
   static UNAUTHORIZED_ACCESS = (msg?: string) =>
-    new BadRequestException({ message: msg || 'Unauthorized access or insufficient permissions.', code: ExceptionConstants.BadRequestCodes.UNAUTHORIZED_ACCESS, success: false });
+    new BadRequestException({
+      message: msg || 'Unauthorized access or insufficient permissions.',
+      code: ExceptionConstants.BadRequestCodes.UNAUTHORIZED_ACCESS,
+      success: false,
+    });
 
   static RESOURCE_ALREADY_EXISTS = (msg?: string) =>
-    new BadRequestException({ message: msg || 'Resource Already Exists', code: ExceptionConstants.BadRequestCodes.RESOURCE_ALREADY_EXISTS, success: false });
+    new BadRequestException({
+      message: msg || 'Resource Already Exists',
+      code: ExceptionConstants.BadRequestCodes.RESOURCE_ALREADY_EXISTS,
+      success: false,
+    });
 
   static RESOURCE_NOT_FOUND = (msg?: string) =>
-    new BadRequestException({ message: msg || 'Resource Not Found', code: ExceptionConstants.BadRequestCodes.RESOURCE_NOT_FOUND, success: false });
+    new BadRequestException({
+      message: msg || 'Resource Not Found',
+      code: ExceptionConstants.BadRequestCodes.RESOURCE_NOT_FOUND,
+      success: false,
+    });
 
   static VALIDATION_ERROR = (msg?: string) =>
-    new BadRequestException({ message: msg || 'Validation Error', code: ExceptionConstants.BadRequestCodes.VALIDATION_ERROR, success: false });
+    new BadRequestException({
+      message: msg || 'Validation Error',
+      code: ExceptionConstants.BadRequestCodes.VALIDATION_ERROR,
+      success: false,
+    });
 
   static UNEXPECTED = (msg?: string) =>
-    new BadRequestException({ message: msg || 'Unexpected Error', code: ExceptionConstants.BadRequestCodes.UNEXPECTED_ERROR, success: false });
+    new BadRequestException({
+      message: msg || 'Unexpected Error',
+      code: ExceptionConstants.BadRequestCodes.UNEXPECTED_ERROR,
+      success: false,
+    });
 
   static INVALID_INPUT = (msg?: string) =>
     new BadRequestException({ message: msg || 'Invalid Input', code: ExceptionConstants.BadRequestCodes.INVALID_INPUT, success: false });

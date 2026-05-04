@@ -1,7 +1,4 @@
-import {
-  Body, Controller, Get, Param, Patch, Post, Query,
-  UploadedFile, UseInterceptors,
-} from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post, Query, UploadedFile, UseInterceptors } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { ApiBearerAuth, ApiTags, ApiOperation, ApiConsumes } from '@nestjs/swagger';
 import { OrdersService } from './orders.service';
@@ -65,10 +62,7 @@ export class OrdersController {
   @ApiOperation({ summary: 'Upload bank transfer payment evidence' })
   @ApiConsumes('multipart/form-data')
   @UseInterceptors(FileInterceptor('evidence'))
-  uploadEvidence(
-    @Param('id') id: string,
-    @UploadedFile() file: Express.Multer.File,
-  ) {
+  uploadEvidence(@Param('id') id: string, @UploadedFile() file: Express.Multer.File) {
     return this.ordersService.uploadEvidence(id, file);
   }
 

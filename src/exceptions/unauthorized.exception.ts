@@ -2,7 +2,7 @@
  * A custom exception that represents a Unauthorized error.
  */
 
-import { ApiHideProperty, ApiProperty } from '@nestjs/swagger';
+import { ApiProperty } from '@nestjs/swagger';
 import { HttpException, HttpStatus } from '@nestjs/common';
 
 import { ExceptionConstants } from './exceptions.constants';
@@ -136,7 +136,7 @@ export class UnauthorizedException extends HttpException {
    * @param error - The error that caused this exception.
    * @returns An instance of the UnauthorizedException class.
    */
-  static UNEXPECTED_ERROR = (error: any) => {
+  static UNEXPECTED_ERROR = (_error: any) => {
     return new UnauthorizedException({
       message: 'An unexpected error occurred while processing the request. Please try again later.',
       code: ExceptionConstants.UnauthorizedCodes.UNEXPECTED_ERROR,

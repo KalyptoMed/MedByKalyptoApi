@@ -46,6 +46,12 @@ export class VendorsController {
     return this.vendorsService.getAll(+page, +limit);
   }
 
+  @Get(':id')
+  @ApiOperation({ summary: 'Get vendor public info by ID (any authenticated user)' })
+  getById(@Param('id') id: string) {
+    return this.vendorsService.findById(id);
+  }
+
   @Patch(':id/approve')
   @Roles('admin')
   @ApiOperation({ summary: 'Approve or suspend a vendor (admin)' })
