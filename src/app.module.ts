@@ -39,6 +39,7 @@ dotenv.config();
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
+      ignoreEnvFile: process.env.NODE_ENV === 'production',
       envFilePath: path.resolve(__dirname, './../../.env'),
       load: process.env.NODE_ENV === 'production' ? [productionConfig] : [developmentConfig],
     }),

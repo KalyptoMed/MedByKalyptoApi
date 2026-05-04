@@ -1,15 +1,18 @@
-import { NestFactory } from '@nestjs/core';
-import { ExpressAdapter } from '@nestjs/platform-express';
-import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
-import { AppModule } from '../src/app.module';
-import cookieParser from 'cookie-parser';
-import express, { Request, Response } from 'express';
+'use strict';
+
+const express = require('express');
+const cookieParser = require('cookie-parser');
 
 const expressApp = express();
 let isReady = false;
 
 async function bootstrap() {
   if (isReady) return;
+
+  const { NestFactory } = require('@nestjs/core');
+  const { ExpressAdapter } = require('@nestjs/platform-express');
+  const { SwaggerModule, DocumentBuilder } = require('@nestjs/swagger');
+  const { AppModule } = require('../dist/app.module');
 
   const app = await NestFactory.create(AppModule, new ExpressAdapter(expressApp), { logger: false });
 
@@ -33,7 +36,7 @@ async function bootstrap() {
   isReady = true;
 }
 
-export default async function handler(req: Request, res: Response) {
+module.exports = async (req, res) => {
   await bootstrap();
   expressApp(req, res);
-}
+};
